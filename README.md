@@ -19,7 +19,7 @@
 ## Qué hace
 
 - **Explorar:** catálogo de diferentes diseños, con buscador, filtro por producto, tarjetas con vista previa sobre fotos reales y botón de favoritos.
-- **Mi Studio:** carga de imágenes desde galería o cámara, vista previa en los 5 productos, elección de color solo para camiseta y taza (la camiseta usa la misma foto en blanco, gris y negro; la taza se dibuja de frente en esos mismos colores y el arte se imprime cuadrado), formulario completo (título, artista, categoría, descripción, precio, producto, color, tags y destacado) y publicación en el catálogo. Los diseños propios se guardan en `localStorage`.
+- **Mi Studio:** carga de imágenes desde galería o cámara, vista previa en los 5 productos, elección de color solo para camiseta y taza (ambas usan la misma foto real en blanco, gris y negro), funda mostrada por su parte trasera con el arte impreso bajo el módulo de cámaras, taza reducida dentro de la miniatura para dejar ver el fondo, un fondo urbano y oscuro propio en cada producto, formulario completo (título, artista, categoría, descripción, precio, producto, color, tags y destacado) y publicación en el catálogo. Los diseños propios se guardan en `localStorage`.
 - **Favoritos:** diseños guardados desde Explorar, con la misma vista previa aplicada al producto.
 - **Tema:** interruptor arriba a la derecha para alternar entre modo normal (papel claro) y oscuro (tinta negra). La elección persiste en `localStorage`.
 - **Estética:** tipografías Anton, Space Mono y Veteran Typewriter en todos los textos de estilo tag, más texturas callejeras en los bloques grandes que se adaptan al tema claro y al oscuro.
@@ -69,7 +69,8 @@ El resultado queda en `dist/miApp`.
 - La URL se define en `src/environments/environment.ts` y `src/environments/environment.prod.ts` (`apiDisenos`).
 - `DisenosService` combina ese JSON con los diseños propios de `MisDisenosService` y las imágenes de `FotosService`.
 - Las portadas base son PNG en `src/assets/disenos/` (obtenidas de Wikipedia/Wikimedia para esta demo académica).
-- Las fotos de producto, las tres variantes de camiseta y las tres variantes de taza están en `src/assets/productos/`.
+- Las fotos de producto están en `src/assets/productos/`. Las tres variantes de camiseta y las tres de taza salen de una misma foto cada una, teñida en blanco, gris y negro. La funda se muestra por su parte trasera (con el módulo de cámaras visible) y el sticker se pega sobre una pared con graffiti y stickers.
+- Cada producto tiene un fondo propio, oscuro y urbano: ladrillo (`bg-camiseta.jpg`), mármol (`bg-taza.jpg`), callejón (`bg-funda.jpg`) y pared con graffiti (`poster.jpg`).
 
 ## Estructura principal
 
@@ -88,7 +89,7 @@ src/
   assets/
     data/                 JSON del catálogo
     disenos/              Portadas PNG de álbumes de hip hop
-    productos/            Fotos reales y variantes de color de camiseta y taza
+    productos/            Fotos reales, fondos temáticos y variantes de color de camiseta y taza
     fonts/                Anton, Space Mono y Veteran Typewriter
     icon/                 Íconos propios de las tabs
   environments/           URL del JSON en desarrollo y producción
@@ -110,6 +111,10 @@ src/
 
 - Portadas de álbumes: Wikipedia / Wikimedia Commons, usadas solo en esta demo académica.
 - Fotos de producto: [Unsplash](https://unsplash.com/) (licencia Unsplash).
-- Variantes de camiseta: [BlankMockup](https://blankmockup.com/t-shirt-template/) (misma foto, tres colores). La taza de frente y sus tres colores se generaron para este proyecto.
+- Variantes de camiseta: [BlankMockup](https://blankmockup.com/t-shirt-template/) (misma foto, tres colores).
+- Variantes de taza: [PSDreams — Ceramic mug](https://psdreams.com/free-png/blank-apparel-and-merchandise-png-collection/ceramic-mug) (licencia PSDreams, uso personal y comercial). Misma foto de frente, teñida en blanco, gris y negro.
+- Mockup de la funda (parte trasera): [Vecteezy — funda blanca aislada sobre fondo transparente](https://www.vecteezy.com/) (licencia Vecteezy Free, uso comercial con atribución).
+- Fondos temáticos: [Unsplash](https://unsplash.com/) — ladrillo, mármol y callejón (licencia Unsplash).
+- Fondo del sticker: [pared con graffiti y stickers en Unsplash](https://unsplash.com/photos/a-wall-covered-in-lots-of-graffiti-and-stickers-10v13qXe3II) (licencia Unsplash).
 - Tipografías: Anton y Space Mono (Google Fonts); Veteran Typewriter (dafont, 100% free).
 - Diseño de la interfaz y código: creados para este proyecto.

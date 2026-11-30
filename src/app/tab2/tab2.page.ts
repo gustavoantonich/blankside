@@ -34,7 +34,6 @@ import {
   IonSpinner,
   IonTextarea,
   IonTitle,
-  IonToast,
   IonToolbar,
 } from '@ionic/angular';
 
@@ -43,6 +42,7 @@ import { MisDisenosService } from '../services/mis-disenos.service';
 import { FotosService, type Foto } from '../services/fotos.service';
 import type { Diseno } from '../models/diseno';
 import { ProductoPreviewComponent } from '../components/producto-preview/producto-preview.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 interface FormularioDiseno {
   nombre: string;
@@ -51,6 +51,7 @@ interface FormularioDiseno {
   descripcion: string;
   precio: number | string;
   producto: string;
+  color: string;
   tags: string;
   destacado: boolean;
 }
@@ -94,8 +95,8 @@ interface FormularioDiseno {
     IonSelectOption,
     IonCheckbox,
     IonNote,
-    IonToast,
     ProductoPreviewComponent,
+    ThemeToggleComponent,
   ],
 })
 export class Tab2Page implements OnDestroy {
@@ -106,21 +107,33 @@ export class Tab2Page implements OnDestroy {
     'Taza',
     'Sticker',
   ];
+  /* Solo la camiseta y la taza tienen variantes reales del mismo producto. */
+  readonly coloresPorProducto: Record<string, string[]> = {
+    Camiseta: ['Blanco', 'Gris', 'Negro'],
+    Taza: ['Blanco', 'Gris', 'Negro'],
+    'Funda de teléfono': ['Blanco'],
+    Poster: ['Blanco'],
+    Sticker: ['Blanco'],
+  };
   readonly categorias = [
-    'Street Art',
-    'Digital Art',
-    'Abstracto',
-    'Retro',
-    'Naturaleza',
+    'Hip Hop',
+    'Insignia',
+    'Streetwear',
+    'Graffiti',
+    'Cultura',
     'Otro',
   ];
+
+  get coloresDisponibles(): string[] {
+    return this.coloresPorProducto[this.form.producto] ?? ['Blanco', 'Gris', 'Negro'];
+  }
 
   readonly fotos: Signal<Foto[]>;
   readonly cargando: Signal<boolean>;
   readonly misDisenos: Signal<Diseno[]>;
   readonly guardando = signal(false);
 
-  readonly imagenPreview = signal('assets/disenos/urbano.svg');
+  readonly imagenPreview = signal('assets/disenos/placeholder.svg');
   readonly fotoElegida = signal<Foto | null>(null);
   readonly dataUrlPendiente = signal<string | null>(null);
 
@@ -175,7 +188,7 @@ export class Tab2Page implements OnDestroy {
     this.form = this.nuevoFormulario();
     this.fotoElegida.set(null);
     this.dataUrlPendiente.set(null);
-    this.reemplazarPreview('assets/disenos/urbano.svg');
+    this.reemplazarPreview('assets/disenos/placeholder.svg');
     this.modalAbierto = true;
   }
 
@@ -196,6 +209,7 @@ export class Tab2Page implements OnDestroy {
       this.fotoElegida.set(null);
       this.dataUrlPendiente.set(dataUrl);
       this.reemplazarPreview(this.dataUrlABlobUrl(dataUrl));
+      await this.sugerirColor(this.imagenPreview());
     } catch (err) {
       console.error('No se pudo leer la imagen:', err);
       this.mostrarToast('No se pudo leer esa imagen');
@@ -216,10 +230,15 @@ export class Tab2Page implements OnDestroy {
     this.dataUrlPendiente.set(null);
     this.fotoElegida.set(foto);
     this.reemplazarPreview(foto.displayUrl);
+    void this.sugerirColor(foto.displayUrl);
   }
 
   onProductoPreview(event: CustomEvent<{ value?: string | number }>): void {
     this.form.producto = String(event.detail.value ?? 'Camiseta');
+
+    if (!this.coloresDisponibles.includes(this.form.color)) {
+      this.form.color = this.coloresDisponibles[0];
+    }
   }
 
   async guardarDiseno(): Promise<void> {
@@ -251,6 +270,7 @@ export class Tab2Page implements OnDestroy {
         descripcion: this.form.descripcion.trim() || 'Diseño creado en Mi Studio.',
         precio: Number(this.form.precio) || 0,
         producto: this.form.producto,
+        color: this.form.color,
         destacado: this.form.destacado,
         tags: this.form.tags
           .split(',')
@@ -281,10 +301,11 @@ export class Tab2Page implements OnDestroy {
     return {
       nombre: '',
       artista: '',
-      categoria: 'Street Art',
+      categoria: 'Hip Hop',
       descripcion: '',
       precio: 45000,
       producto: 'Camiseta',
+      color: 'Blanco',
       tags: '',
       destacado: false,
     };
@@ -321,6 +342,53 @@ export class Tab2Page implements OnDestroy {
       lector.onload = () => resolve(String(lector.result));
       lector.onerror = () => reject(lector.error);
       lector.readAsDataURL(archivo);
+    });
+  }
+
+  /** Elige blanco o negro segun el brillo de la imagen cargada. */
+  private sugerirColor(url: string): Promise<void> {
+    return new Promise((resolve) => {
+      const imagen = new Image();
+
+      imagen.onload = () => {
+        try {
+          const lienzo = document.createElement('canvas');
+          lienzo.width = 32;
+          lienzo.height = 32;
+          const contexto = lienzo.getContext('2d');
+
+          if (!contexto) {
+            resolve();
+            return;
+          }
+
+          contexto.drawImage(imagen, 0, 0, 32, 32);
+          const pixeles = contexto.getImageData(0, 0, 32, 32).data;
+          let brillo = 0;
+          let opacos = 0;
+
+          for (let i = 0; i < pixeles.length; i += 4) {
+            if (pixeles[i + 3] < 40) {
+              continue;
+            }
+
+            brillo += (pixeles[i] + pixeles[i + 1] + pixeles[i + 2]) / 3;
+            opacos++;
+          }
+
+          const sugerido = opacos > 0 && brillo / opacos < 95 ? 'Negro' : 'Blanco';
+          this.form.color = this.coloresDisponibles.includes(sugerido)
+            ? sugerido
+            : this.coloresDisponibles[0];
+        } catch {
+          // Si el navegador bloquea el canvas, se mantiene el color elegido.
+        }
+
+        resolve();
+      };
+
+      imagen.onerror = () => resolve();
+      imagen.src = url;
     });
   }
 

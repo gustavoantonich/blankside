@@ -1,6 +1,6 @@
 # BLANKSIDE
 
-**Tu espacio. Tu arte.** Catálogo de portadas de hip hop aplicadas sobre fotos reales de productos: camisetas, fundas de teléfono, posters, tazas y stickers. Demo académica sin backend ni pagos.
+**Tu espacio. Tu arte.** Catálogo de diseños personalizados aplicados sobre fotos reales de productos: camisetas, fundas de teléfono, posters, tazas y stickers. Demo académica sin backend ni pagos.
 
 ## Autor
 
@@ -18,7 +18,7 @@
 
 ## Qué hace
 
-- **Explorar:** catálogo de 15 portadas de álbumes (36 Chambers, The Infamous, Ready to Die, Illmatic, Hell on Earth, Life After Death, The W, entre otras), con buscador, filtro por producto, tarjetas con vista previa sobre fotos reales y botón de favoritos.
+- **Explorar:** catálogo de diferentes diseños, con buscador, filtro por producto, tarjetas con vista previa sobre fotos reales y botón de favoritos.
 - **Mi Studio:** carga de imágenes desde galería o cámara, vista previa en los 5 productos, elección de color solo para camiseta y taza (la camiseta usa la misma foto en blanco, gris y negro; la taza se dibuja de frente en esos mismos colores y el arte se imprime cuadrado), formulario completo (título, artista, categoría, descripción, precio, producto, color, tags y destacado) y publicación en el catálogo. Los diseños propios se guardan en `localStorage`.
 - **Favoritos:** diseños guardados desde Explorar, con la misma vista previa aplicada al producto.
 - **Tema:** interruptor arriba a la derecha para alternar entre modo normal (papel claro) y oscuro (tinta negra). La elección persiste en `localStorage`.

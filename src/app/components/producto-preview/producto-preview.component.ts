@@ -2,11 +2,10 @@ import { Component, Input } from '@angular/core';
 
 export type TipoProducto = 'camiseta' | 'funda' | 'poster' | 'taza' | 'sticker';
 
-const FOTOS: Record<TipoProducto, string> = {
-  camiseta: 'assets/productos/camiseta.jpg',
-  funda: 'assets/productos/funda.jpg',
+/* Fotos de los productos que no tienen variantes de color. */
+const FOTOS: Record<Exclude<TipoProducto, 'camiseta' | 'taza'>, string> = {
+  funda: 'assets/productos/funda-back.png',
   poster: 'assets/productos/poster.jpg',
-  taza: 'assets/productos/taza.jpg',
   sticker: 'assets/productos/sticker.jpg',
 };
 
@@ -18,7 +17,7 @@ const CAMISETAS: Record<string, string> = {
   negro: 'assets/productos/camiseta-negro.png',
 };
 
-/* Taza dibujada de frente, sin angulo, en los mismos tres colores. */
+/* La misma taza real, fotografiada de frente, en los tres colores. */
 const TAZAS: Record<string, string> = {
   blanco: 'assets/productos/taza-blanco.png',
   gris: 'assets/productos/taza-gris.png',
@@ -27,7 +26,7 @@ const TAZAS: Record<string, string> = {
 
 const ETIQUETAS: Record<TipoProducto, string> = {
   camiseta: 'Camiseta básica con impresión',
-  funda: 'Funda de teléfono con impresión',
+  funda: 'Funda de teléfono vista trasera con impresión',
   poster: 'Poster impreso sobre pared con graffiti',
   taza: 'Taza cerámica de frente con impresión cuadrada',
   sticker: 'Sticker impreso',
@@ -65,9 +64,10 @@ export class ProductoPreviewComponent {
   }
 
   get fotoProducto(): string {
-    if (this.tipo === 'camiseta') return CAMISETAS[this.claseColor];
-    if (this.tipo === 'taza') return TAZAS[this.claseColor];
-    return FOTOS[this.tipo];
+    const tipo = this.tipo;
+    if (tipo === 'camiseta') return CAMISETAS[this.claseColor];
+    if (tipo === 'taza') return TAZAS[this.claseColor];
+    return FOTOS[tipo];
   }
 
   get etiquetaProducto(): string {

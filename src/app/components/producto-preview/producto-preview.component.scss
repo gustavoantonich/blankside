@@ -22,11 +22,12 @@
   object-position: center;
 }
 
-/* La camiseta es un PNG transparente sobre una pared con graffiti. */
+/* Cada producto tiene su propio fondo oscuro y lujoso: ladrillo, marmol,
+   callejon y pared con graffiti, todos con tematica urbana. */
 .mockup--camiseta {
   background:
-    linear-gradient(rgba(10, 10, 10, 0.32), rgba(10, 10, 10, 0.58)),
-    url('/assets/productos/poster.jpg') center / cover;
+    linear-gradient(rgba(8, 8, 10, 0.3), rgba(8, 8, 10, 0.62)),
+    url('/assets/productos/bg-camiseta.jpg') center / cover;
 }
 
 .mockup--camiseta .mockup__foto {
@@ -34,16 +35,38 @@
   filter: drop-shadow(0 7px 12px rgba(0, 0, 0, 0.42));
 }
 
-/* La taza se dibuja de frente sobre una mesa clara, sin angulo. */
 .mockup--taza {
   background:
-    repeating-linear-gradient(90deg, rgba(17, 17, 17, 0.035) 0 1px, transparent 1px 26px),
-    linear-gradient(160deg, #eeeae1 0%, #cfc9bd 100%);
+    linear-gradient(rgba(8, 8, 10, 0.26), rgba(8, 8, 10, 0.6)),
+    url('/assets/productos/bg-taza.jpg') center / cover;
 }
 
-.mockup--taza .mockup__foto {
+.mockup--funda {
+  background:
+    linear-gradient(rgba(8, 10, 14, 0.22), rgba(8, 10, 14, 0.58)),
+    url('/assets/productos/bg-funda.jpg') center / cover;
+}
+
+.mockup--taza .mockup__foto,
+.mockup--funda .mockup__foto {
   object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 7px 12px rgba(0, 0, 0, 0.45));
+}
+
+/* La taza se reduce dentro de la miniatura para dejar respirar el fondo. */
+.mockup--taza .mockup__foto {
+  position: absolute;
+  left: 10%;
+  top: 10%;
+  width: 80%;
+  height: 80%;
+}
+
+/* La funda se muestra por la parte trasera; el arte se imprime sobre el
+   cuerpo, por debajo del modulo de camaras. */
+.mockup--funda .mockup__foto {
+  position: relative;
+  z-index: 1;
 }
 
 .mockup__arte {
@@ -78,14 +101,17 @@
   transform: perspective(420px) rotateY(-4deg);
 }
 
-/* Funda: el arte se imprime en la cara trasera del celular. */
+/* Funda: la impresion cubre la parte trasera sin tapar las camaras. */
 .mockup--funda .mockup__arte {
-  left: 42%;
-  top: 33%;
-  width: 18%;
-  height: 52%;
-  border-radius: 3px;
-  transform: perspective(320px) rotateY(-8deg);
+  left: 34%;
+  top: 21%;
+  width: 31.9%;
+  height: 73%;
+  z-index: 2;
+  border-radius: 4px;
+  mix-blend-mode: multiply;
+  opacity: 0.96;
+  filter: contrast(1.05) saturate(1.06);
 }
 
 /* Poster: papel pegado sobre una pared real con graffiti. */
@@ -102,6 +128,11 @@
   transform: rotate(-2deg);
 }
 
+/* La pared del poster baja de tono para acompañar los otros fondos. */
+.mockup--poster .mockup__foto {
+  filter: brightness(0.64) contrast(1.08) saturate(0.92);
+}
+
 .mockup--poster .mockup__arte {
   left: 0;
   top: 0;
@@ -110,12 +141,13 @@
   filter: contrast(1.04) saturate(1.05);
 }
 
-/* Taza: impresion cuadrada, centrada y paralela a la camara. */
+/* Taza: impresion sobre el cuerpo, escalada junto con la taza reducida,
+   sin tocar el asa. */
 .mockup--taza .mockup__arte {
-  left: 40%;
-  top: 43%;
-  width: 20%;
-  height: 27%;
+  left: 26.8%;
+  top: 32.4%;
+  width: 25.6%;
+  height: 33.6%;
 }
 
 .mockup--taza.color--negro .mockup__arte {
@@ -124,14 +156,17 @@
   filter: contrast(1.04) saturate(1.06) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
 }
 
-/* Sticker: el arte queda recortado sobre la laminilla blanca. */
+/* Sticker: el arte queda como calcomania sobre la pared llena de stickers. */
 .mockup--sticker .mockup__arte {
   left: 20%;
   top: 16%;
   width: 58%;
   height: 38%;
-  border: 2px solid rgba(255, 255, 255, 0.9);
+  border: 3px solid rgba(255, 255, 255, 0.96);
   transform: rotate(-2deg);
+  mix-blend-mode: normal;
+  opacity: 1;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
 }
 
 /* Sobre la camiseta negra la portada se imprime en tinta normal:

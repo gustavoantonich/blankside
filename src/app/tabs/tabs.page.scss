@@ -1,0 +1,32 @@
+ion-tab-bar {
+  --background: var(--bs-paper);
+  height: 60px;
+  border-top: 1px solid var(--bs-line);
+}
+
+ion-tab-button {
+  --color: var(--bs-muted);
+  --color-selected: var(--bs-text);
+  font-family: var(--bs-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  ion-icon {
+    font-size: 22px;
+    margin-bottom: 2px;
+  }
+
+  ion-label {
+    margin-top: 0;
+  }
+}
+
+ion-tab-button.tab-selected {
+  background: var(--bs-mist);
+
+  ion-icon,
+  ion-label {
+    color: var(--bs-text);
+  }
+}

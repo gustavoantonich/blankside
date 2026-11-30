@@ -1,45 +1,48 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>Favoritos</ion-title>
+    <ion-buttons slot="start">
+      <div class="marca">BLANKSIDE<sup>®</sup></div>
+    </ion-buttons>
+    <ion-title>TUS FAVORITOS</ion-title>
+    <ion-buttons slot="end">
+      <app-theme-toggle />
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Favoritos</ion-title>
+      <div class="marca">BLANKSIDE<sup>®</sup></div>
     </ion-toolbar>
   </ion-header>
 
-  <div class="favoritos-header">
-    <h1>Tus favoritos</h1>
+  <div class="favoritos-header textura-calle">
+    <span class="kicker">Vol. 03 · archivo</span>
+    <h1 class="display-title">Tus<br>favoritos</h1>
     <p>Los diseños que guardaste desde Explorar.</p>
   </div>
 
   @if (favoritos().length > 0) {
-
     <div class="catalogo">
-
-      @for (diseno of favoritos(); track diseno.id) {
-
-        <ion-card class="diseno-card">
-
+      @for (diseno of favoritos(); track diseno.id; let i = $index) {
+        <ion-card
+          class="diseno-card"
+          [class.card--wide]="i % 4 === 0"
+          [class.card--tilt]="i % 3 === 1"
+          [attr.data-serial]="(i + 1 < 10 ? '0' : '') + (i + 1)"
+        >
           <div class="preview-card">
             <app-producto-preview
               [imagen]="diseno.imagen"
               [producto]="diseno.producto"
+              [color]="diseno.color || 'Blanco'"
             />
           </div>
 
           <ion-card-header>
-            <ion-card-subtitle>
-              {{ diseno.artista }} · {{ diseno.categoria }}
-            </ion-card-subtitle>
-
-            <ion-card-title>
-              {{ diseno.nombre }}
-            </ion-card-title>
+            <ion-card-subtitle>{{ diseno.artista }} · {{ diseno.categoria }}</ion-card-subtitle>
+            <ion-card-title>{{ diseno.nombre }}</ion-card-title>
           </ion-card-header>
 
           <ion-card-content>
@@ -49,9 +52,7 @@
               <ion-badge color="success">Tu diseño</ion-badge>
             }
 
-            <div class="precio">
-              {{ diseno.precio }} Gs.
-            </div>
+            <div class="precio">{{ diseno.precio }} Gs.</div>
 
             <ion-button
               class="quitar"
@@ -63,23 +64,16 @@
               <ion-icon slot="start" name="heart"></ion-icon>
               Quitar
             </ion-button>
-
           </ion-card-content>
-
         </ion-card>
-
       }
-
     </div>
-
   } @else {
-
-    <div class="estado">
-      <ion-icon name="heart-outline"></ion-icon>
+    <div class="estado textura-calle">
+      <div class="badge-circular">balance.net</div>
       <h2>No hay favoritos todavía</h2>
       <p>Tocá el corazón en un diseño de Explorar para guardarlo aquí.</p>
     </div>
-
   }
 
   <ion-toast
@@ -88,5 +82,4 @@
     duration="1800"
     (ionToastDidDismiss)="toastAbierto = false"
   ></ion-toast>
-
 </ion-content>

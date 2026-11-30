@@ -8,6 +8,7 @@ import {
   IonTitle,
   IonToolbar,
   IonButton,
+  IonButtons,
   IonIcon,
   IonToast,
   IonCard,
@@ -21,6 +22,7 @@ import {
 import { FavoritosService } from '../services/favoritos.service';
 import { Diseno } from '../models/diseno';
 import { ProductoPreviewComponent } from '../components/producto-preview/producto-preview.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 @Component({
   selector: 'app-tab3',
@@ -32,6 +34,7 @@ import { ProductoPreviewComponent } from '../components/producto-preview/product
     IonTitle,
     IonToolbar,
     IonButton,
+    IonButtons,
     IonIcon,
     IonToast,
     IonCard,
@@ -41,7 +44,8 @@ import { ProductoPreviewComponent } from '../components/producto-preview/product
     IonCardContent,
     IonBadge,
     CommonModule,
-    ProductoPreviewComponent
+    ProductoPreviewComponent,
+    ThemeToggleComponent
   ],
 })
 export class Tab3Page {

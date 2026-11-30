@@ -1,10 +1,138 @@
-/**
- * Ionic Dark Theme
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+@import '@ionic/angular/css/palettes/dark.class.css';
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* Modo normal: papel claro, tinta negra. */
+:root {
+  --bs-ink: #f2f0ea;
+  --bs-paper: #ffffff;
+  --bs-mist: #e9e6df;
+  --bs-line: #c9c5bc;
+  --bs-text: #111111;
+  --bs-muted: #6e6e66;
+  --bs-invert: #111111;
+  --bs-invert-text: #ffffff;
+  --bs-shadow: rgba(17, 17, 17, 0.08);
+  --bs-grain: rgba(17, 17, 17, 0.06);
+  --bs-grid: rgba(17, 17, 17, 0.05);
+  --bs-textura-linea: rgba(17, 17, 17, 0.05);
+  --bs-textura-punto: rgba(17, 17, 17, 0.11);
+  --bs-textura-marca: rgba(17, 17, 17, 0.045);
+  --bs-textura-cinta: rgba(179, 130, 16, 0.14);
+
+  --ion-background-color: var(--bs-ink);
+  --ion-background-color-rgb: 242, 240, 234;
+  --ion-text-color: var(--bs-text);
+  --ion-text-color-rgb: 17, 17, 17;
+
+  --ion-color-primary: var(--bs-invert);
+  --ion-color-primary-rgb: 17, 17, 17;
+  --ion-color-primary-contrast: var(--bs-invert-text);
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #2b2b2b;
+  --ion-color-primary-tint: #3a3a3a;
+
+  --ion-color-secondary: #6e6e66;
+  --ion-color-secondary-rgb: 110, 110, 102;
+  --ion-color-secondary-contrast: #ffffff;
+
+  --ion-color-success: #2f7d5b;
+  --ion-color-success-rgb: 47, 125, 91;
+  --ion-color-success-contrast: #ffffff;
+
+  --ion-color-warning: #b38210;
+  --ion-color-warning-rgb: 179, 130, 16;
+  --ion-color-warning-contrast: #111111;
+
+  --ion-color-danger: #b23b32;
+  --ion-color-danger-rgb: 178, 59, 50;
+  --ion-color-danger-contrast: #ffffff;
+
+  --ion-color-light: var(--bs-mist);
+  --ion-color-light-rgb: 233, 230, 223;
+  --ion-color-light-shade: #d6d2c9;
+  --ion-color-light-tint: #ffffff;
+
+  --ion-color-medium: #8a8a80;
+  --ion-color-medium-rgb: 138, 138, 128;
+  --ion-color-medium-contrast: #111111;
+
+  --ion-color-dark: var(--bs-invert);
+  --ion-color-dark-rgb: 17, 17, 17;
+  --ion-color-dark-contrast: var(--bs-invert-text);
+
+  --ion-toolbar-background: var(--bs-ink);
+  --ion-tab-bar-background: var(--bs-paper);
+  --ion-card-background: var(--bs-paper);
+  --ion-item-background: var(--bs-paper);
+  --ion-modal-background: var(--bs-paper);
+}
+
+/* Modo oscuro: tinta negra, detalles en blanco hueso. */
+html.ion-palette-dark {
+  --bs-ink: #000000;
+  --bs-paper: #0a0a0a;
+  --bs-mist: #151515;
+  --bs-line: #333333;
+  --bs-text: #ffffff;
+  --bs-muted: #999999;
+  --bs-invert: #ffffff;
+  --bs-invert-text: #000000;
+  --bs-shadow: rgba(255, 255, 255, 0.04);
+  --bs-grain: rgba(255, 255, 255, 0.06);
+  --bs-grid: rgba(255, 255, 255, 0.05);
+  --bs-textura-linea: rgba(255, 255, 255, 0.06);
+  --bs-textura-punto: rgba(255, 255, 255, 0.12);
+  --bs-textura-marca: rgba(255, 255, 255, 0.045);
+  --bs-textura-cinta: rgba(243, 199, 92, 0.12);
+
+  --ion-background-color: var(--bs-ink);
+  --ion-background-color-rgb: 0, 0, 0;
+  --ion-text-color: var(--bs-text);
+  --ion-text-color-rgb: 255, 255, 255;
+
+  --ion-color-primary: var(--bs-invert);
+  --ion-color-primary-rgb: 255, 255, 255;
+  --ion-color-primary-contrast: var(--bs-invert-text);
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #d8d8d8;
+  --ion-color-primary-tint: #ffffff;
+
+  --ion-color-secondary: #999999;
+  --ion-color-secondary-rgb: 153, 153, 153;
+  --ion-color-secondary-contrast: #000000;
+
+  --ion-color-success: #7bd4a4;
+  --ion-color-success-rgb: 123, 212, 164;
+  --ion-color-success-contrast: #000000;
+
+  --ion-color-warning: #f3c75c;
+  --ion-color-warning-rgb: 243, 199, 92;
+  --ion-color-warning-contrast: #000000;
+
+  --ion-color-danger: #ff6f61;
+  --ion-color-danger-rgb: 255, 111, 97;
+  --ion-color-danger-contrast: #000000;
+
+  --ion-color-light: var(--bs-mist);
+  --ion-color-light-rgb: 21, 21, 21;
+  --ion-color-light-shade: #111111;
+  --ion-color-light-tint: #2a2a2a;
+
+  --ion-color-medium: #666660;
+  --ion-color-medium-rgb: 102, 102, 96;
+  --ion-color-medium-contrast: #ffffff;
+
+  --ion-color-dark: var(--bs-invert);
+  --ion-color-dark-rgb: 255, 255, 255;
+  --ion-color-dark-contrast: var(--bs-invert-text);
+
+  --ion-toolbar-background: var(--bs-ink);
+  --ion-tab-bar-background: var(--bs-paper);
+  --ion-card-background: var(--bs-paper);
+  --ion-item-background: var(--bs-paper);
+  --ion-modal-background: var(--bs-paper);
+}
+
+html.ion-palette-dark body {
+  background: var(--bs-ink);
+  color: var(--bs-text);
+}

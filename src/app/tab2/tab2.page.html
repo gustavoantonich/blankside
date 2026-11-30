@@ -1,7 +1,11 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>Mi Studio</ion-title>
+    <ion-buttons slot="start">
+      <div class="marca">BLANKSIDE<sup>®</sup></div>
+    </ion-buttons>
+    <ion-title>MI STUDIO</ion-title>
     <ion-buttons slot="end">
+      <app-theme-toggle />
       <ion-button
         title="Tomar foto con la cámara"
         [disabled]="guardando()"
@@ -23,21 +27,42 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Mi Studio</ion-title>
+      <div class="marca">BLANKSIDE<sup>®</sup></div>
     </ion-toolbar>
   </ion-header>
 
-  <section class="studio-hero">
-    <div>
-      <h1>Tu espacio creativo</h1>
-      <p>Subí tu arte, miralo en los 5 productos y publicalo en el catálogo.</p>
+  <section class="studio-hero textura-calle">
+    <div class="hero-copy">
+      <span class="kicker">Vol. 02 · estudio</span>
+      <h1 class="display-title">Mi Studio</h1>
+      <p class="tag-font">Tu arte, en productos reales.</p>
     </div>
-
-    <ion-button expand="block" (click)="abrirModal()">
-      <ion-icon slot="start" name="color-palette"></ion-icon>
-      Poner mi diseño
-    </ion-button>
+    <div class="hero-cta">
+      <ion-button expand="block" (click)="abrirModal()">
+        <ion-icon slot="start" name="add"></ion-icon>
+        Nuevo diseño
+      </ion-button>
+      <span class="hero-nota">Subí · mirá · publicá</span>
+    </div>
   </section>
+
+  <div class="pasos" aria-label="Cómo funciona Mi Studio">
+    <div class="paso-rapido">
+      <span>01</span>
+      <strong>Subí tu imagen</strong>
+      <small>Galería o cámara</small>
+    </div>
+    <div class="paso-rapido">
+      <span>02</span>
+      <strong>Elegí producto</strong>
+      <small>Vista previa real</small>
+    </div>
+    <div class="paso-rapido">
+      <span>03</span>
+      <strong>Publicá</strong>
+      <small>Explorar lo muestra</small>
+    </div>
+  </div>
 
   <h2 class="seccion-titulo">
     Mis diseños
@@ -48,12 +73,18 @@
 
   @if (misDisenos().length > 0) {
     <div class="lista-disenos">
-      @for (diseno of misDisenos(); track trackByDiseno($index, diseno)) {
-        <ion-card class="diseno-card">
+      @for (diseno of misDisenos(); track trackByDiseno($index, diseno); let i = $index) {
+        <ion-card
+          class="diseno-card"
+          [class.card--wide]="i % 5 === 0"
+          [class.card--tilt]="i % 4 === 2"
+          [attr.data-serial]="(i + 1 < 10 ? '0' : '') + (i + 1)"
+        >
           <div class="preview-card">
             <app-producto-preview
               [imagen]="diseno.imagen"
               [producto]="diseno.producto"
+              [color]="diseno.color || 'Blanco'"
             />
           </div>
 
@@ -66,7 +97,7 @@
             <p>{{ diseno.descripcion }}</p>
 
             <div class="etiquetas">
-              <ion-badge color="success">Tu diseño</ion-badge>
+              <ion-badge [attr.data-producto]="diseno.producto">{{ diseno.producto }}</ion-badge>
               @if (diseno.destacado) {
                 <ion-badge color="warning">Destacado</ion-badge>
               }
@@ -74,7 +105,7 @@
 
             <div class="tags">
               @for (tag of diseno.tags; track tag) {
-                <ion-chip color="light">{{ tag }}</ion-chip>
+                <ion-chip>{{ tag }}</ion-chip>
               }
             </div>
 
@@ -95,12 +126,13 @@
       }
     </div>
   } @else {
-    <div class="nota-vacia">
-      <ion-icon name="sparkles"></ion-icon>
+    <div class="nota-vacia textura-calle">
+      <ion-icon name="color-palette"></ion-icon>
       <div>
-        <h3>Todavía no publicaste ningún diseño</h3>
-        <p>Tocá “Poner mi diseño” para crear tu primero.</p>
+        <h3>Todavía no publicaste nada</h3>
+        <p>Tu primer diseño aparece acá y también en Explorar.</p>
       </div>
+      <ion-button size="small" (click)="abrirModal()">Crear diseño</ion-button>
     </div>
   }
 
@@ -112,7 +144,7 @@
   </h2>
 
   @if (cargando()) {
-    <div class="estado">
+    <div class="estado textura-calle">
       <ion-spinner name="crescent"></ion-spinner>
       <p>Cargando galería...</p>
     </div>
@@ -142,14 +174,14 @@
       </ion-row>
     </ion-grid>
   } @else if (!cargando()) {
-    <div class="estado">
+    <div class="estado textura-calle">
       <p>Tus imágenes aparecerán acá. Usá la cámara o agregá archivos.</p>
     </div>
   }
 
   <ion-fab slot="fixed" vertical="bottom" horizontal="end">
     <ion-fab-button (click)="abrirModal()">
-      <ion-icon name="color-palette"></ion-icon>
+      <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>
 
@@ -157,7 +189,7 @@
     <ng-template>
       <ion-header>
         <ion-toolbar>
-          <ion-title>Poner mi diseño</ion-title>
+          <ion-title>Nuevo diseño</ion-title>
           <ion-buttons slot="end">
             <ion-button (click)="cerrarModal()">Cerrar</ion-button>
           </ion-buttons>
@@ -165,16 +197,12 @@
       </ion-header>
 
       <ion-content class="modal-content">
-        <p class="modal-intro">
-          Elegí una imagen, mirá cómo queda en cada producto y completá los datos.
-        </p>
-
-        <h3 class="paso"><span>1</span> Elegí tu arte</h3>
-
+        <div class="paso"><span>01</span> Elegí tu imagen</div>
+        <p class="modal-intro">Subí una imagen o tomá una foto. Después mirá cómo se imprime.</p>
         <div class="modal-acciones">
           <ion-button size="small" (click)="subirImagen()">
             <ion-icon slot="start" name="images"></ion-icon>
-            Subir imagen
+            Galería
           </ion-button>
           <ion-button size="small" fill="outline" (click)="tomarFotoDiseno()">
             <ion-icon slot="start" name="camera"></ion-icon>
@@ -182,53 +210,14 @@
           </ion-button>
         </div>
 
-        @if (fotoElegida(); as foto) {
-          <ion-note color="success">
-            Usando: {{ foto.nombre }}
-          </ion-note>
-        }
-
-        <ion-segment
-          [value]="form.producto"
-          (ionChange)="onProductoPreview($event)"
-          scrollable
-        >
-          @for (producto of productos; track producto) {
-            <ion-segment-button [value]="producto">
-              {{ producto }}
-            </ion-segment-button>
-          }
-        </ion-segment>
-
-        <div class="preview-grande">
-          <app-producto-preview
-            [imagen]="imagenPreview()"
-            [producto]="form.producto"
-          />
-        </div>
-
-        <h4>Así se ve en todos</h4>
-        <div class="preview-todas">
-          @for (producto of productos; track producto) {
-            <div class="preview-mini">
-              <app-producto-preview
-                [imagen]="imagenPreview()"
-                [producto]="producto"
-              />
-              <span>{{ producto }}</span>
-            </div>
-          }
-        </div>
-
         @if (fotos().length > 0) {
-          <h4>O elegí una de tu galería</h4>
           <div class="galeria-chips">
             @for (foto of fotos(); track trackByFoto($index, foto)) {
               <button
-                class="mini-foto"
                 type="button"
-                [class.seleccionada]="fotoElegida()?.id === foto.id"
-                [title]="foto.nombre"
+                class="mini-foto"
+                [class.seleccionada]="foto.id === fotoElegida()?.id"
+                [attr.aria-label]="'Usar ' + foto.nombre"
                 (click)="seleccionarFoto(foto)"
               >
                 <img [src]="foto.displayUrl" [alt]="foto.nombre" />
@@ -236,113 +225,105 @@
             }
           </div>
         }
+        <ion-note color="primary">La imagen se guarda en la galería local de tu dispositivo.</ion-note>
 
-        <h3 class="paso"><span>2</span> Completá los datos</h3>
+        <div class="paso"><span>02</span> Mirá cómo queda</div>
+        <div class="preview-grande">
+          <app-producto-preview
+            [imagen]="imagenPreview()"
+            [producto]="form.producto"
+            [color]="form.color"
+          />
+        </div>
+        <span class="preview-caption">Vista previa sobre foto real · {{ form.producto }} {{ form.color }}</span>
 
-        <form #formulario="ngForm" (ngSubmit)="guardarDiseno()">
-          <ion-list class="formulario">
-            <ion-item>
-              <ion-label position="stacked">Título *</ion-label>
-              <ion-input
-                name="nombre"
-                [(ngModel)]="form.nombre"
-                required
-                maxlength="60"
-                placeholder="Ej: Nebula urbana"
-              ></ion-input>
-            </ion-item>
+        <ion-segment [value]="form.producto" (ionChange)="onProductoPreview($event)">
+          @for (producto of productos; track producto) {
+            <ion-segment-button [value]="producto">{{ producto }}</ion-segment-button>
+          }
+        </ion-segment>
 
-            <ion-item>
-              <ion-label position="stacked">Artista</ion-label>
-              <ion-input
-                name="artista"
-                [(ngModel)]="form.artista"
-                maxlength="60"
-                placeholder="Tu nombre o seudónimo"
-              ></ion-input>
-            </ion-item>
+        @if (coloresDisponibles.length > 1) {
+          <div class="paso"><span>03</span> Elegí el color</div>
+          <p class="modal-intro">Si tu arte es oscuro, probalo sobre negro o gris.</p>
+          <div class="colores">
+            @for (color of coloresDisponibles; track color) {
+              <button
+                type="button"
+                class="color-opcion"
+                [class.seleccionado]="form.color === color"
+                [attr.aria-pressed]="form.color === color"
+                (click)="form.color = color"
+              >
+                <span class="muestra" [class]="'muestra--' + color.toLocaleLowerCase()"></span>
+                {{ color }}
+              </button>
+            }
+          </div>
+        }
 
-            <ion-item>
-              <ion-label position="stacked">Categoría</ion-label>
-              <ion-select name="categoria" [(ngModel)]="form.categoria" interface="popover">
-                @for (categoria of categorias; track categoria) {
-                  <ion-select-option [value]="categoria">{{ categoria }}</ion-select-option>
-                }
-              </ion-select>
-            </ion-item>
+        <div class="paso"><span>{{ coloresDisponibles.length > 1 ? '04' : '03' }}</span> Completá los datos</div>
+        <ion-list class="formulario">
+          <ion-item>
+            <ion-label position="stacked">Título *</ion-label>
+            <ion-input [(ngModel)]="form.nombre" placeholder="Nombre del diseño"></ion-input>
+          </ion-item>
 
-            <ion-item>
-              <ion-label position="stacked">Descripción</ion-label>
-              <ion-textarea
-                name="descripcion"
-                [(ngModel)]="form.descripcion"
-                rows="3"
-                maxlength="240"
-                placeholder="Contá la idea detrás del diseño"
-              ></ion-textarea>
-            </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Artista</ion-label>
+            <ion-input [(ngModel)]="form.artista" placeholder="Tu nombre"></ion-input>
+          </ion-item>
 
-            <ion-item>
-              <ion-label position="stacked">Precio (Gs.)</ion-label>
-              <ion-input
-                name="precio"
-                type="number"
-                min="0"
-                [(ngModel)]="form.precio"
-              ></ion-input>
-            </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Categoría</ion-label>
+            <ion-select name="categoria" [(ngModel)]="form.categoria" interface="popover">
+              @for (categoria of categorias; track categoria) {
+                <ion-select-option [value]="categoria">{{ categoria }}</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
 
-            <ion-item>
-              <ion-label position="stacked">Producto</ion-label>
-              <ion-select name="producto" [(ngModel)]="form.producto" interface="popover">
-                @for (producto of productos; track producto) {
-                  <ion-select-option [value]="producto">{{ producto }}</ion-select-option>
-                }
-              </ion-select>
-            </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Descripción</ion-label>
+            <ion-textarea [(ngModel)]="form.descripcion" placeholder="Contá de qué se trata"></ion-textarea>
+          </ion-item>
 
-            <ion-item>
-              <ion-label position="stacked">Tags</ion-label>
-              <ion-input
-                name="tags"
-                [(ngModel)]="form.tags"
-                placeholder="urban, neon, retro (separados por comas)"
-              ></ion-input>
-            </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Precio (Gs.)</ion-label>
+            <ion-input type="number" [(ngModel)]="form.precio" placeholder="0"></ion-input>
+          </ion-item>
 
-            <ion-item lines="none">
-              <ion-label>Destacar en el catálogo</ion-label>
-              <ion-checkbox
-                name="destacado"
-                slot="end"
-                [(ngModel)]="form.destacado"
-                aria-label="Destacar diseño"
-              ></ion-checkbox>
-            </ion-item>
-          </ion-list>
+          <ion-item>
+            <ion-label position="stacked">Producto</ion-label>
+            <ion-select name="producto" [(ngModel)]="form.producto" interface="popover">
+              @for (producto of productos; track producto) {
+                <ion-select-option [value]="producto">{{ producto }}</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
 
+          <ion-item>
+            <ion-label position="stacked">Tags</ion-label>
+            <ion-input [(ngModel)]="form.tags" placeholder="ej: street, arte, 2026"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label>Destacado</ion-label>
+            <ion-checkbox slot="start" [(ngModel)]="form.destacado"></ion-checkbox>
+          </ion-item>
+        </ion-list>
+
+        <div class="guardar">
           <ion-button
-            type="submit"
             expand="block"
-            class="guardar"
+            (click)="guardarDiseno()"
             [disabled]="!puedeGuardar || guardando()"
           >
-            @if (guardando()) {
-              <ion-spinner slot="start" name="dots"></ion-spinner>
-            } @else {
-              <ion-icon slot="start" name="save"></ion-icon>
-            }
-            Publicar diseño
+            <ion-icon slot="start" name="checkmark"></ion-icon>
+            {{ guardando() ? 'Publicando...' : 'Publicar en Explorar' }}
           </ion-button>
-        </form>
+        </div>
       </ion-content>
     </ng-template>
   </ion-modal>
-
-  <ion-toast
-    [isOpen]="toastAbierto"
-    [message]="toastMensaje"
-    duration="2000"
-    (ionToastDidDismiss)="toastAbierto = false"
-  ></ion-toast>
 </ion-content>

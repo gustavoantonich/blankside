@@ -7,6 +7,7 @@ export interface Diseno {
   imagen: string;
   precio: number;
   producto: string;
+  color?: string;
   destacado: boolean;
   tags: string[];
   /** Marca los diseños creados por el usuario en Mi Studio. */

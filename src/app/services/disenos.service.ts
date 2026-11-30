@@ -51,7 +51,14 @@ export class DisenosService {
         return [];
       }
 
-      return [{ ...datos, imagen: foto.displayUrl, propio: true }];
+      return [
+        {
+          ...datos,
+          color: datos.color || 'Blanco',
+          imagen: foto.displayUrl,
+          propio: true,
+        },
+      ];
     });
   }
 }

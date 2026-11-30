@@ -13,6 +13,7 @@ export interface DisenoPropio {
   descripcion: string;
   precio: number;
   producto: string;
+  color?: string;
   destacado: boolean;
   tags: string[];
   fotoId: string;

@@ -25,18 +25,8 @@ const ARCHIVO_INDICE = `${CARPETA_FOTOS}/index.json`;
 const DIRECTORIO = Directory.Data;
 const VERSION_INDICE = 1;
 
-const FOTOS_INICIALES: FotoGuardada[] = [
-  'urbano',
-  'neon',
-  'espacio',
-  'naturaleza',
-  'retro',
-].map((nombre) => ({
-  id: `inicial-${nombre}`,
-  nombre: `${nombre}.svg`,
-  url: `assets/disenos/${nombre}.svg`,
-  origen: 'remota' as const,
-}));
+// Mi Studio arranca vacío: solo muestra las imágenes que sube el usuario.
+const FOTOS_INICIALES: FotoGuardada[] = [];
 
 @Injectable({
   providedIn: 'root',
@@ -305,9 +295,17 @@ export class FotosService {
         return null;
       }
 
-      const json = JSON.parse(data) as { fotos?: FotoGuardada[] };
+      const json = JSON.parse(data) as {
+        version?: number;
+        fotos?: FotoGuardada[];
+      };
 
-      return Array.isArray(json.fotos) ? json.fotos : null;
+      if (json.version !== VERSION_INDICE || !Array.isArray(json.fotos)) {
+        return null;
+      }
+
+      // Descarta las imágenes de ejemplo que traía la versión anterior.
+      return json.fotos.filter((foto) => !foto.id.startsWith('inicial-'));
     } catch {
       // Todavía no existe el índice.
       return null;

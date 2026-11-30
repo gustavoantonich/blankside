@@ -3,12 +3,145 @@
   width: 100%;
   max-width: 320px;
   margin: 0 auto;
-  aspect-ratio: 1 / 1;
 }
 
-svg {
+.mockup {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bs-mist);
+  border: 1px solid var(--bs-line);
+}
+
+.mockup__foto {
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 6px 12px rgba(27, 39, 51, 0.1));
+  object-fit: cover;
+  object-position: center;
+}
+
+/* La camiseta es un PNG transparente sobre una pared con graffiti. */
+.mockup--camiseta {
+  background:
+    linear-gradient(rgba(10, 10, 10, 0.32), rgba(10, 10, 10, 0.58)),
+    url('/assets/productos/poster.jpg') center / cover;
+}
+
+.mockup--camiseta .mockup__foto {
+  object-fit: contain;
+  filter: drop-shadow(0 7px 12px rgba(0, 0, 0, 0.42));
+}
+
+/* La taza se dibuja de frente sobre una mesa clara, sin angulo. */
+.mockup--taza {
+  background:
+    repeating-linear-gradient(90deg, rgba(17, 17, 17, 0.035) 0 1px, transparent 1px 26px),
+    linear-gradient(160deg, #eeeae1 0%, #cfc9bd 100%);
+}
+
+.mockup--taza .mockup__foto {
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+}
+
+.mockup__arte {
+  position: absolute;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+  filter: contrast(1.06) saturate(1.08);
+  pointer-events: none;
+}
+
+.mockup__sello {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  z-index: 2;
+  padding: 2px 4px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #111111;
+  font-family: var(--bs-mono);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* Camiseta: el arte cae sobre el pecho de la misma prenda en los 3 colores. */
+.mockup--camiseta .mockup__arte {
+  left: 37%;
+  top: 27%;
+  width: 26%;
+  height: 32%;
+  transform: perspective(420px) rotateY(-4deg);
+}
+
+/* Funda: el arte se imprime en la cara trasera del celular. */
+.mockup--funda .mockup__arte {
+  left: 42%;
+  top: 33%;
+  width: 18%;
+  height: 52%;
+  border-radius: 3px;
+  transform: perspective(320px) rotateY(-8deg);
+}
+
+/* Poster: papel pegado sobre una pared real con graffiti. */
+.mockup__papel {
+  position: absolute;
+  left: 16%;
+  top: 17%;
+  width: 68%;
+  height: 62%;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  background: linear-gradient(160deg, #fbf9f3 0%, #eee9df 100%);
+  box-shadow: 0 7px 16px rgba(0, 0, 0, 0.45);
+  transform: rotate(-2deg);
+}
+
+.mockup--poster .mockup__arte {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  filter: contrast(1.04) saturate(1.05);
+}
+
+/* Taza: impresion cuadrada, centrada y paralela a la camara. */
+.mockup--taza .mockup__arte {
+  left: 40%;
+  top: 43%;
+  width: 20%;
+  height: 27%;
+}
+
+.mockup--taza.color--negro .mockup__arte {
+  mix-blend-mode: normal;
+  opacity: 1;
+  filter: contrast(1.04) saturate(1.06) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+/* Sticker: el arte queda recortado sobre la laminilla blanca. */
+.mockup--sticker .mockup__arte {
+  left: 20%;
+  top: 16%;
+  width: 58%;
+  height: 38%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  transform: rotate(-2deg);
+}
+
+/* Sobre la camiseta negra la portada se imprime en tinta normal:
+   el modo multiply dejaría el arte invisible. */
+.mockup--camiseta.color--negro .mockup__arte {
+  mix-blend-mode: normal;
+  opacity: 1;
+  filter: contrast(1.04) saturate(1.06) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+.mockup--camiseta.color--gris .mockup__arte {
+  opacity: 0.96;
 }

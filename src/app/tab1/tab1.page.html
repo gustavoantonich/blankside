@@ -1,19 +1,30 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>BLANKSIDE</ion-title>
+    <ion-buttons slot="start">
+      <div class="marca">BLANKSIDE<sup>®</sup></div>
+    </ion-buttons>
+    <ion-title>YOUR SPACE. YOUR ART.</ion-title>
+    <ion-buttons slot="end">
+      <app-theme-toggle />
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">BLANKSIDE</ion-title>
+      <div class="marca">BLANKSIDE<sup>®</sup></div>
     </ion-toolbar>
   </ion-header>
 
-  <div class="explorar-header">
-    <h1>Explorar diseños</h1>
-    <p>Elegí un producto y mirá cómo queda el arte aplicado.</p>
+  <div class="explorar-header textura-calle">
+    <span class="kicker">Vol. 01 · catálogo</span>
+    <h1 class="display-title">Explorar<br>diseños</h1>
+    <p class="tag-font">Encontra lo que te representa.</p>
+  </div>
+
+  <div class="marquee textura-calle" aria-hidden="true">
+    <span class="graffiti-font">Diseños propios · 5 productos · Sin stock · Imprimí tu idea · Diseños propios · 5 productos · Sin stock · Imprimí tu idea ·</span>
   </div>
 
   <div class="filtros">
@@ -38,14 +49,14 @@
   </div>
 
   @if (cargando()) {
-    <div class="estado">
+    <div class="estado textura-calle">
       <ion-spinner name="crescent"></ion-spinner>
       <p>Cargando diseños...</p>
     </div>
   }
 
   @if (error()) {
-    <div class="estado">
+    <div class="estado textura-calle">
       <h2>No se pudieron cargar los diseños</h2>
       <p>Verificá tu conexión e intentá nuevamente.</p>
       <ion-button (click)="cargarDisenos()">Reintentar</ion-button>
@@ -54,24 +65,32 @@
 
   @if (!cargando() && !error()) {
     @if (disenos().length === 0) {
-      <div class="estado">
+      <div class="estado textura-calle">
         <h2>No hay diseños disponibles</h2>
         <p>Cuando se agreguen nuevos diseños, aparecerán aquí.</p>
       </div>
     } @else if (sinResultados()) {
-      <div class="estado">
+      <div class="estado textura-calle">
         <h2>Sin resultados</h2>
         <p>Probá con otra búsqueda o categoría.</p>
         <ion-button (click)="limpiarFiltros()">Limpiar filtros</ion-button>
       </div>
     } @else {
       <div class="catalogo">
-        @for (diseno of disenosFiltrados(); track diseno.id) {
-          <ion-card class="diseno-card">
+        @for (diseno of disenosFiltrados(); track diseno.id; let i = $index) {
+          <ion-card
+            class="diseno-card"
+            [class.card--wide]="i % 7 === 0"
+            [class.card--tall]="i % 7 === 3"
+            [class.card--feature]="i % 11 === 5"
+            [class.card--tilt]="i % 5 === 2"
+            [attr.data-serial]="(i + 1 < 10 ? '0' : '') + (i + 1)"
+          >
             <div class="preview-card">
               <app-producto-preview
                 [imagen]="diseno.imagen"
                 [producto]="diseno.producto"
+                [color]="diseno.color || 'Blanco'"
               />
 
               <ion-button
@@ -82,17 +101,12 @@
                 [attr.aria-label]="esFavorito(diseno.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'"
                 (click)="toggleFavorito(diseno)"
               >
-                <ion-icon
-                  slot="icon-only"
-                  [name]="esFavorito(diseno.id) ? 'heart' : 'heart-outline'"
-                ></ion-icon>
+                <ion-icon slot="icon-only" [name]="esFavorito(diseno.id) ? 'heart' : 'heart-outline'"></ion-icon>
               </ion-button>
             </div>
 
             <ion-card-header>
-              <ion-card-subtitle>
-                {{ diseno.artista }} · {{ diseno.categoria }}
-              </ion-card-subtitle>
+              <ion-card-subtitle>{{ diseno.artista }} · {{ diseno.categoria }}</ion-card-subtitle>
               <ion-card-title>{{ diseno.nombre }}</ion-card-title>
             </ion-card-header>
 
@@ -100,7 +114,7 @@
               <p>{{ diseno.descripcion }}</p>
 
               <div class="etiquetas">
-                <ion-badge color="primary">{{ diseno.producto }}</ion-badge>
+                <ion-badge [attr.data-producto]="diseno.producto">{{ diseno.producto }}</ion-badge>
                 @if (diseno.propio) {
                   <ion-badge color="success">Tu diseño</ion-badge>
                 }
@@ -111,7 +125,7 @@
 
               <div class="tags">
                 @for (tag of diseno.tags; track tag) {
-                  <ion-chip color="light">{{ tag }}</ion-chip>
+                  <ion-chip>{{ tag }}</ion-chip>
                 }
               </div>
 
@@ -122,6 +136,11 @@
       </div>
     }
   }
+
+  <div class="pie-pagina textura-calle">
+    <span class="badge-circular">balance.net</span>
+    <span class="tracked">ART · DESIGN · CULTURE</span>
+  </div>
 
   <ion-toast
     [isOpen]="toastAbierto"

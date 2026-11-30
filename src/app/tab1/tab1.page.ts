@@ -2,6 +2,7 @@ import { Component, OnInit, computed, signal } from '@angular/core';
 import {
   IonBadge,
   IonButton,
+  IonButtons,
   IonCard,
   IonCardContent,
   IonCardHeader,
@@ -24,6 +25,7 @@ import { DisenosService } from '../services/disenos.service';
 import type { Diseno } from '../models/diseno';
 import { FavoritosService } from '../services/favoritos.service';
 import { ProductoPreviewComponent } from '../components/producto-preview/producto-preview.component';
+import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 @Component({
   selector: 'app-tab1',
@@ -36,6 +38,7 @@ import { ProductoPreviewComponent } from '../components/producto-preview/product
     IonToolbar,
     IonSpinner,
     IonButton,
+    IonButtons,
     IonIcon,
     IonToast,
     IonCard,
@@ -49,6 +52,7 @@ import { ProductoPreviewComponent } from '../components/producto-preview/product
     IonChip,
     IonBadge,
     ProductoPreviewComponent,
+    ThemeToggleComponent,
   ],
 })
 export class Tab1Page implements OnInit {

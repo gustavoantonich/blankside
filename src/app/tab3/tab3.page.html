@@ -28,6 +28,10 @@
       @for (diseno of favoritos(); track diseno.id; let i = $index) {
         <ion-card
           class="diseno-card"
+          tabindex="0"
+          role="button"
+          (click)="abrirDetalle(diseno)"
+          (keydown.enter)="abrirDetalle(diseno)"
           [class.card--wide]="i % 4 === 0"
           [class.card--tilt]="i % 3 === 1"
           [attr.data-serial]="(i + 1 < 10 ? '0' : '') + (i + 1)"
@@ -59,7 +63,7 @@
               size="small"
               fill="clear"
               color="danger"
-              (click)="quitarFavorito(diseno)"
+              (click)="$event.stopPropagation(); quitarFavorito(diseno)"
             >
               <ion-icon slot="start" name="heart"></ion-icon>
               Quitar
@@ -82,4 +86,10 @@
     duration="1800"
     (ionToastDidDismiss)="toastAbierto = false"
   ></ion-toast>
+
+  <app-producto-detalle
+    [diseno]="disenoDetalle()"
+    [abierto]="detalleAbierto()"
+    (cerrado)="cerrarDetalle()"
+  />
 </ion-content>

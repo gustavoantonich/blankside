@@ -80,6 +80,10 @@
         @for (diseno of disenosFiltrados(); track diseno.id; let i = $index) {
           <ion-card
             class="diseno-card"
+            tabindex="0"
+            role="button"
+            (click)="abrirDetalle(diseno)"
+            (keydown.enter)="abrirDetalle(diseno)"
             [class.card--wide]="i % 7 === 0"
             [class.card--tall]="i % 7 === 3"
             [class.card--feature]="i % 11 === 5"
@@ -99,7 +103,7 @@
                 fill="clear"
                 [color]="esFavorito(diseno.id) ? 'danger' : 'light'"
                 [attr.aria-label]="esFavorito(diseno.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'"
-                (click)="toggleFavorito(diseno)"
+                (click)="$event.stopPropagation(); toggleFavorito(diseno)"
               >
                 <ion-icon slot="icon-only" [name]="esFavorito(diseno.id) ? 'heart' : 'heart-outline'"></ion-icon>
               </ion-button>
@@ -148,4 +152,10 @@
     duration="1800"
     (ionToastDidDismiss)="toastAbierto = false"
   ></ion-toast>
+
+  <app-producto-detalle
+    [diseno]="disenoDetalle()"
+    [abierto]="detalleAbierto()"
+    (cerrado)="cerrarDetalle()"
+  />
 </ion-content>

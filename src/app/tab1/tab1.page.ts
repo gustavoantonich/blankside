@@ -1,4 +1,5 @@
-import { Component, OnInit, computed, signal } from '@angular/core';
+import { Component, OnInit, Signal, computed, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import {
   IonBadge,
   IonButton,
@@ -25,6 +26,7 @@ import { DisenosService } from '../services/disenos.service';
 import type { Diseno } from '../models/diseno';
 import { FavoritosService } from '../services/favoritos.service';
 import { ProductoPreviewComponent } from '../components/producto-preview/producto-preview.component';
+import { ProductoDetalleComponent } from '../components/producto-detalle/producto-detalle.component';
 import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 
 @Component({
@@ -52,6 +54,7 @@ import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.co
     IonChip,
     IonBadge,
     ProductoPreviewComponent,
+    ProductoDetalleComponent,
     ThemeToggleComponent,
   ],
 })
@@ -66,6 +69,9 @@ export class Tab1Page implements OnInit {
   readonly segmentos = ['todos', ...this.productos];
 
   readonly disenos = signal<Diseno[]>([]);
+  readonly favoritos: Signal<Diseno[]>;
+  readonly detalleAbierto = signal(false);
+  readonly disenoDetalle = signal<Diseno | null>(null);
   readonly cargando = signal(true);
   readonly error = signal(false);
   readonly termino = signal('');
@@ -103,7 +109,11 @@ export class Tab1Page implements OnInit {
   constructor(
     private readonly disenosService: DisenosService,
     private readonly favoritosService: FavoritosService,
-  ) {}
+  ) {
+    this.favoritos = toSignal(this.favoritosService.favoritos$, {
+      initialValue: this.favoritosService.obtenerFavoritos(),
+    });
+  }
 
   ngOnInit(): void {
     this.cargarDisenos();
@@ -140,7 +150,16 @@ export class Tab1Page implements OnInit {
   }
 
   esFavorito(id: number): boolean {
-    return this.favoritosService.esFavorito(id);
+    return this.favoritos().some((diseno) => diseno.id === id);
+  }
+
+  abrirDetalle(diseno: Diseno): void {
+    this.disenoDetalle.set(diseno);
+    this.detalleAbierto.set(true);
+  }
+
+  cerrarDetalle(): void {
+    this.detalleAbierto.set(false);
   }
 
   toggleFavorito(diseno: Diseno): void {

@@ -5,6 +5,15 @@
   margin: 0 auto;
 }
 
+/* En el detalle la foto ocupa todo el ancho y gana altura para verla de cerca. */
+:host(.preview-grande) {
+  max-width: 100%;
+}
+
+:host(.preview-grande) .mockup {
+  aspect-ratio: 1 / 1;
+}
+
 .mockup {
   position: relative;
   width: 100%;

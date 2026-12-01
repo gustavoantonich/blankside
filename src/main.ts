@@ -8,7 +8,10 @@ import {
   heart,
   heartOutline,
   compass,
-  colorPalette
+  colorPalette,
+  arrowBack,
+  search,
+  bagHandleOutline
 } from 'ionicons/icons';
 import { defineCustomElements } from '@ionic/pwa-elements/loader';
 import { appConfig } from './app/app.config';
@@ -22,7 +25,10 @@ addIcons({
   heart,
   'heart-outline': heartOutline,
   compass,
-  'color-palette': colorPalette
+  'color-palette': colorPalette,
+  'arrow-back': arrowBack,
+  search,
+  'bag-handle-outline': bagHandleOutline
 });
 
 defineCustomElements(window);

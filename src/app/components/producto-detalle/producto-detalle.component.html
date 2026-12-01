@@ -1,0 +1,172 @@
+@if (diseno; as item) {
+  <ion-modal
+    class="detalle-modal"
+    [isOpen]="abierto"
+    (ionModalDidDismiss)="cerrar()"
+    style="--width: min(720px, 100%); --height: 100%; --border-radius: 0;"
+  >
+    <ng-template>
+      <ion-header class="detalle-top">
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="cerrar()" aria-label="Volver">
+              <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-title>BLANKSIDE<sup>®</sup></ion-title>
+          <ion-buttons slot="end">
+            <ion-button
+              (click)="toggleFavorito()"
+              [color]="esFavorito() ? 'danger' : undefined"
+              [attr.aria-label]="
+                esFavorito() ? 'Quitar de favoritos' : 'Agregar a favoritos'
+              "
+            >
+              <ion-icon
+                slot="icon-only"
+                [name]="esFavorito() ? 'heart' : 'heart-outline'"
+              ></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content [fullscreen]="true">
+        <div class="detalle">
+          <div
+            class="media"
+            [class.media--zoom]="zoom()"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="zoom() ? 'Alejar vista previa' : 'Acercar vista previa'"
+            (click)="alternarZoom()"
+            (keydown.enter)="alternarZoom()"
+          >
+            <app-producto-preview
+              [imagen]="item.imagen"
+              [producto]="productoActivo()"
+              [color]="colorActivo()"
+              [grande]="true"
+            />
+            <span class="zoom-hint">
+              <ion-icon name="search"></ion-icon>
+              {{ zoom() ? 'Tocá para alejar' : 'Tocá para acercar' }}
+            </span>
+          </div>
+
+          <section class="bloque">
+            <span class="kicker">{{ item.categoria }} · {{ productoActivo() }}</span>
+
+            <h1 class="display-title">{{ item.nombre }}</h1>
+            <p class="artista">por {{ item.artista }}</p>
+
+            <div class="precio-fila">
+              <span class="precio">{{ precio() }} Gs.</span>
+              <span class="sello-impresion">Impresión incluida</span>
+            </div>
+
+            <p class="descripcion">{{ item.descripcion }}</p>
+
+            <div class="tags">
+              @for (tag of item.tags; track tag) {
+                <ion-chip>{{ tag }}</ion-chip>
+              }
+              @if (item.propio) {
+                <ion-badge color="success">Tu diseño</ion-badge>
+              }
+              @if (item.destacado) {
+                <ion-badge color="warning">Destacado</ion-badge>
+              }
+            </div>
+          </section>
+
+          <section class="bloque bloque--productos">
+            <h2 class="paso-titulo"><span>01</span> Elegí el producto</h2>
+            <div class="opciones-producto">
+              @for (producto of productos; track producto) {
+                <button
+                  type="button"
+                  class="opcion-producto"
+                  [class.seleccionada]="productoActivo() === producto"
+                  [attr.aria-pressed]="productoActivo() === producto"
+                  (click)="seleccionarProducto(producto)"
+                >
+                  {{ producto }}
+                </button>
+              }
+            </div>
+
+            @if (coloresDisponibles().length > 1) {
+              <h2 class="paso-titulo"><span>02</span> Elegí el color</h2>
+              <div class="opciones-color">
+                @for (color of coloresDisponibles(); track color) {
+                  <button
+                    type="button"
+                    class="opcion-color"
+                    [class.seleccionada]="colorActivo() === color"
+                    [attr.aria-pressed]="colorActivo() === color"
+                    (click)="colorActivo.set(color)"
+                  >
+                    <span
+                      class="muestra"
+                      [class]="'muestra--' + color.toLocaleLowerCase()"
+                    ></span>
+                    {{ color }}
+                  </button>
+                }
+              </div>
+            }
+          </section>
+
+          <section class="bloque">
+            <h2 class="paso-titulo"><span>03</span> Detalles de impresión</h2>
+            <ul class="ficha">
+              <li>
+                <span>Impresión</span>
+                <strong>Digital, alta definición</strong>
+              </li>
+              <li>
+                <span>Producción</span>
+                <strong>A pedido · 3 a 5 días</strong>
+              </li>
+              <li>
+                <span>Envío</span>
+                <strong>A todo el país</strong>
+              </li>
+            </ul>
+          </section>
+
+          <div class="acciones">
+            <ion-button expand="block" class="cta" (click)="agregarAlCarrito()">
+              <ion-icon slot="start" name="bag-handle-outline"></ion-icon>
+              Agregar al carrito
+            </ion-button>
+            <ion-button
+              expand="block"
+              fill="outline"
+              class="cta-secundario"
+              (click)="toggleFavorito()"
+            >
+              <ion-icon
+                slot="start"
+                [name]="esFavorito() ? 'heart' : 'heart-outline'"
+              ></ion-icon>
+              {{ esFavorito() ? 'Quitar de favoritos' : 'Guardar en favoritos' }}
+            </ion-button>
+            <p class="nota">
+              Hecho a pedido en Paraguay · el arte se imprime tal como lo ves en
+              la vista previa.
+            </p>
+          </div>
+        </div>
+
+        <ion-toast
+          [isOpen]="toastAbierto"
+          [message]="toastMensaje"
+          duration="1800"
+          (ionToastDidDismiss)="toastAbierto = false"
+        ></ion-toast>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+}

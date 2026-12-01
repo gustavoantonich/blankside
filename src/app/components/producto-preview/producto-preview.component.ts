@@ -37,11 +37,13 @@ const ETIQUETAS: Record<TipoProducto, string> = {
   standalone: true,
   templateUrl: './producto-preview.component.html',
   styleUrls: ['./producto-preview.component.scss'],
+  host: { '[class.preview-grande]': 'grande' },
 })
 export class ProductoPreviewComponent {
   @Input({ required: true }) imagen!: string;
   @Input({ required: true }) producto!: string;
   @Input() color = 'Blanco';
+  @Input() grande = false;
 
   get claseColor(): string {
     const nombre = (this.color ?? '').toLocaleLowerCase('es');
